@@ -126,17 +126,19 @@ pub fn run() {
             handle.manage(ConvertCtl::default());
             // 悬浮窗：上次开着就在启动时恢复（位置记在 settings）。
             overlay::apply(&handle, &s);
-            // 托盘：主窗 × = 最小化进托盘；退出只走托盘菜单。
+            // 托盘：主窗 × = 隐藏(任务栏按钮消失);托盘左键/双击或再跑一次快捷方式捞回;退出走托盘菜单/设置页。
             tray::install(app)?;
             Ok(())
         })
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         // 单实例：第二次启动时插件发现已有实例，把参数递过去后第二个进程立刻退出；
-        // 第一个实例在这里收到回调，把主窗捞回前台（最小化也一并还原）。
+        // 第一个实例在这里收到回调，把主窗捞回前台（× 隐藏/最小化都还原）。
+        // 注意：Windows 上 set_focus 对隐藏窗是 no-op，必须先显式 show()。
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
             if let Some(win) = app.get_webview_window("main") {
                 let _ = win.unminimize();
+                let _ = win.show();
                 let _ = win.set_focus();
             }
         }))

@@ -1,5 +1,5 @@
-//! 托盘与「关窗 = 最小化」:
-//! - 主窗 × → CloseRequested 拦截 → 最小化(进程活着,悬浮窗 pill 继续挂);
+//! 托盘与「关窗 = 隐藏」:
+//! - 主窗 × → CloseRequested 拦截 → hide()(窗口消失、任务栏按钮消失;进程活着,悬浮窗 pill 继续挂);
 //! - 托盘:左键单击/双击把主窗捞回;右键菜单「打开主窗 / 退出 Basalt Studio」;
 //! - 退出 = `app.exit(0)`,是杀进程的唯一入口(service 拉起的引擎树独立,不跟着死)。
 use tauri::menu::{Menu, MenuItem};
@@ -7,13 +7,14 @@ use tauri::tray::{MouseButton, TrayIconBuilder, TrayIconEvent};
 use tauri::{App, Manager, WindowEvent, Wry};
 
 pub fn install(app: &App) -> tauri::Result<()> {
-    // 主窗 ×:拦下,最小化,不销毁(悬浮窗是另一个窗,主窗关了它还在)。
+    // 主窗 ×:拦下,隐藏(不销毁也不最小化;任务栏按钮随隐藏消失)。
+    // 悬浮窗是另一个窗,主窗关了它还在。捞回 = 托盘左键/双击 或 再启动一次。
     if let Some(win) = app.get_webview_window("main") {
         let w = win.clone();
         win.on_window_event(move |ev| {
             if let WindowEvent::CloseRequested { api, .. } = ev {
                 api.prevent_close();
-                let _ = w.minimize();
+                let _ = w.hide();
             }
         });
     }
