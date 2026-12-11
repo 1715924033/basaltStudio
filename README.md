@@ -44,7 +44,7 @@ Basalt 是跑在本地显卡上的 C++ 推理引擎(C++ engine + Python serve �
 ```
 ┌────────────────────────── Basalt Studio.exe ──────────────────────────┐
 │  React 前端(总览/聊天/服务/设置 + 悬浮窗 ?win=overlay)                  │
-│        ▲ invoke 命令(25 条)          │ studio:// 事件(7 条)           │
+│        ▲ invoke 命令(26 条)          │ studio:// 事件(7 条)           │
 │        ▼                            ▼                                │
 │  Rust 内核:api / sse 中继 / chat / service / overlay / settings /      │
 │            models / modelsrc / update   ← 唯一 HTTP 消费者             │
@@ -145,7 +145,7 @@ The frontend never talks HTTP to the engine directly: the Rust core is the sole 
 
 ### Architecture in one paragraph
 
-React frontend ⇄ 25 IPC commands / 7 `studio://` events ⇄ Rust core (api client, SSE relay, chat, service, overlay, settings, models, model sources, updater) ⇄ Basalt serve HTTP. The serve chain is `basalt.exe serve --config` → venv python `-m serve.server` (port 8080) → C++ engine child (`basalt.exe --serve --model`).
+React frontend ⇄ 26 IPC commands / 7 `studio://` events ⇄ Rust core (api client, SSE relay, chat, service, overlay, settings, models, model sources, updater) ⇄ Basalt serve HTTP. The serve chain is `basalt.exe serve --config` → venv python `-m serve.server` (port 8080) → C++ engine child (`basalt.exe --serve --model`).
 
 ### Quick start
 

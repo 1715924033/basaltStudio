@@ -101,6 +101,12 @@ fn app_version() -> String {
     env!("CARGO_PKG_VERSION").to_string()
 }
 
+/// 退出应用(杀进程):设置页「退出」按钮与托盘菜单退出同义。引擎树独立,不陪葬。
+#[tauri::command]
+fn app_quit(app: AppHandle) {
+    app.exit(0);
+}
+
 pub fn run() {
     tauri::Builder::default()
         .setup(move |app| {
@@ -143,6 +149,7 @@ pub fn run() {
             basalt_models,
             totals_get,
             app_version,
+            app_quit,
             models::local_models,
             chat::chat_send,
             chat::chat_stop,

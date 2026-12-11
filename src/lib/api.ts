@@ -37,6 +37,7 @@ export const cmd = {
   totals: () => invoke<Totals | null>('totals_get'),
   localModels: () => invoke<LocalModelsOut>('local_models'),
   version: () => invoke<string>('app_version'),
+  appQuit: () => invoke<void>('app_quit'),
   // 聊天 (M1③)
   chatSend: (id: string, sessionId: string, body: unknown) =>
     invoke<ChatFrame>('chat_send', { id, sessionId, body }),

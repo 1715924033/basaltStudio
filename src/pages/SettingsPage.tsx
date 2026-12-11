@@ -12,6 +12,9 @@ export default function SettingsPage() {
   const [form, setForm] = useState<Settings | null>(null);
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
+  // 退出两段确认:WebView2 里 window.confirm 的弹窗不可靠(实测直通/不显),
+  // 改成页内 arm——第一下变文案武装,4 秒内第二下才真退。
+  const [armQuit, setArmQuit] = useState(false);
 
   useEffect(() => {
     cmd.settingsGet().then(setForm).catch(() => {});
@@ -107,6 +110,21 @@ export default function SettingsPage() {
             {saving ? '保存中…' : '保存并重连'}
           </button>
           {saved && <span style={{ color: 'var(--ok)', fontSize: 12.5 }}>✓ 已保存,SSE 中继已重连</span>}
+          <span style={{ flex: 1 }} />
+          <button
+            className={armQuit ? 'btn primary' : 'btn'}
+            onClick={() => {
+              if (armQuit) {
+                void cmd.appQuit();
+              } else {
+                setArmQuit(true);
+                setTimeout(() => setArmQuit(false), 4000);
+              }
+            }}
+            title="退出 = 杀进程;引擎服务独立,不受影响。关窗只是最小化进托盘。"
+          >
+            {armQuit ? '再点一次确认退出' : '退出 Basalt Studio'}
+          </button>
         </div>
       </div>
       <p style={{ color: 'var(--text-dim)', fontSize: 12, marginTop: 14, maxWidth: 680 }}>
