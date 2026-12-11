@@ -36,6 +36,7 @@ Basalt 是跑在本地显卡上的 C++ 推理引擎(C++ engine + Python serve �
 | **速率悬浮窗** | 置顶无边框小 pill:生成 tok/s + prefill 填充条;可拖、记位置、× 隐藏再开不重建 | [功能详解 §6](<docs/功能详解.md>) |
 | **设置页** | 地址/端口/config 路径/exe 路径/api-key/悬浮窗开关;路径不存在时自动重找(自愈) | [功能详解 §7](<docs/功能详解.md>) |
 | **单实例** | 第二次启动自退,把老窗口捞回前台;全局只开一个 | [功能详解 §8](<docs/功能详解.md>) |
+| **托盘 / 关窗** | 主窗 × = 最小化进托盘(进程活着);托盘左键/双击回窗;右键菜单退出 = 唯一杀进程入口 | [功能详解 §10](<docs/功能详解.md>) |
 | **安装器** | NSIS 安装包,内嵌 WebView2 bootstrapper;支持静默安装 | [功能详解 §9](<docs/功能详解.md>) |
 
 ## 运行架构
@@ -83,7 +84,7 @@ basaltStudio/
 │  └─ lib/                  # api.ts(invoke 封装) / useBasalt.ts / types.ts / format.ts
 ├─ src-tauri/               # Rust 内核 + 打包
 │  ├─ src/lib.rs            # 组装:AppState、25 条 IPC 命令、插件注册
-│  ├─ src/{api,sse,chat,service,overlay,settings,models,modelsrc,update}.rs
+│  ├─ src/{api,sse,chat,service,overlay,settings,models,modelsrc,tray,update}.rs
 │  └─ tauri.conf.json       # identifier / 窗口 / NSIS bundle
 ├─ docs/                    # 本文档簇 + 内部技术文档
 ├─ scripts/make_icons.py    # 图标生成
@@ -139,6 +140,7 @@ The frontend never talks HTTP to the engine directly: the Rust core is the sole 
 | **Rate overlay** | pinned borderless pill: generation tok/s + prefill bar; draggable, position remembered, × hides and re-shows without rebuild |
 | **Settings** | host / port / config path / exe path / api-key / overlay toggle; path self-heal when targets go missing |
 | **Single instance** | a second launch exits itself and brings the old window to front |
+| **Tray / close** | × on the main window minimizes to tray (process lives); tray click restores; right-click menu Exit is the only process-kill path |
 | **Installer** | NSIS package with embedded WebView2 bootstrapper; silent install supported |
 
 ### Architecture in one paragraph

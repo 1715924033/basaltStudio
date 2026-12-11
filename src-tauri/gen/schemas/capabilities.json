@@ -1,0 +1,1 @@
+{"main":{"identifier":"main","description":"主窗口 + 速率悬浮窗：核心 API（事件监听/发送、窗口、路径、拖动）+ 对话框/打开器","local":true,"windows":["main","overlay"],"permissions":["core:default","core:window:allow-start-dragging","dialog:default","opener:default"]}}

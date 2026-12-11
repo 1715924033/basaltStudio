@@ -6,6 +6,7 @@ mod overlay;
 mod service;
 mod settings;
 mod sse;
+mod tray;
 mod update;
 
 use api::BasaltApi;
@@ -119,6 +120,8 @@ pub fn run() {
             handle.manage(ConvertCtl::default());
             // 悬浮窗：上次开着就在启动时恢复（位置记在 settings）。
             overlay::apply(&handle, &s);
+            // 托盘：主窗 × = 最小化进托盘；退出只走托盘菜单。
+            tray::install(app)?;
             Ok(())
         })
         .plugin(tauri_plugin_dialog::init())
